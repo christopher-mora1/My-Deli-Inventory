@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Deli Inventory</title>
+</head>
+<body>
+<h1>Add a New Inventory Item</h1>
+<form action="/add" method="POST">
+    <input name="name" placeholder="Item Name" required><br><br>
+    <input name="quantity" type="number" placeholder="Quantity" required><br><br>
+    <input name="unit" placeholder="Unit (e.g. pcs, kg)"><br><br>
+    <input name="expiration" type="date" placeholder="Expiration Date"><br><br>
+    <input name="category" placeholder="Category"><br><br>
+    <input name="cost" type="number" step="0.01" placeholder="Cost"><br><br>
+    <button type="submit">Add Item</button>
+</form>
+<h2>Current Inventory</h2>
+<table border="1" cellpadding="5" cellspacing="0">
+    <tr>
+        <th>Name</th>
+        <th>Quantity</th>
+        <th>Unit</th>
+        <th>Expiration</th>
+        <th>Category</th>
+        <th>Cost</th>
+    </tr>
+    {% for item in items %}
+    <tr>
+        <td>{{ item[0] }}</td>
+        <td>{{ item[1] }}</td>
+        <td>{{ item[2] or '-' }}</td>
+        <td>{{ item[3] or '-' }}</td>
+        <td>{{ item[4] or '-' }}</td>
+        <td>{{ '${:,.2f}'.format(item[5]) if item[5] else '-' }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
